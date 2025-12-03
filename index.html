@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Transform Fitness Studio - Personalized Training &amp; Wellness. Certified trainers, personalized plans, and a supportive community to help you achieve your fitness goals."
+    />
+    <title>
+      17fitclub
+    </title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+      html,
+      body {
+        color: hsl(220, 20%, 18%);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease-out,
+          transform 0.6s ease-out;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease-in;
+      }
+
+      .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: hsl(174, 72%, 45%);
+      }
+    </style>
+    <link rel="stylesheet" href="globals.css" />
+  </head>
+  <body class="font-sans text-neutral-foreground">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground">
+  <nav class="container mx-auto px-8 py-5 flex items-center justify-between" style="min-height: 64px">
+    <div class="flex items-center"> <a href="#home"
+        class="text-2xl font-display font-bold text-primary-foreground">17fit club</a> </div>
+    <!-- Desktop Navigation -->
+    <ul class="hidden md:flex items-center space-x-8">
+      <li> <a href="#home"
+          class="nav-link text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer">Bosh
+          sahifa</a> </li>
+      <li> <a href="#about"
+          class="nav-link text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer">Biz
+          haqimizda</a> </li>
+      <li> <a href="#services"
+          class="nav-link text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer">Servislar</a>
+      </li>
+      <li> <a href="#pricing"
+          class="nav-link text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer">Narxlar</a>
+      </li>
+      <li> <a href="#contact"
+          class="nav-link text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer">Aloqa</a>
+      </li> <!-- 🔥 LOGIN BUTTON (desktop) -->
+      <li> <a href="login.html"
+          class=" login-btn px-4 py-2 border border-primary-foreground rounded hover:bg-primary-foreground hover:text-primary transition">
+          Login </a> </li>
+    </ul> <!-- Mobile Menu Button --> <button id="mobile-menu-btn"
+      class="md:hidden text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary p-2"
+      aria-label="Toggle mobile menu" aria-expanded="false"> <svg class="w-6 h-6" fill="none" stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg> </button>
+  </nav> <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-primary-foreground">
+    <ul class="flex flex-col space-y-4 px-8 py-6">
+      <li> <a href="#home"
+          class="block text-neutral-foreground hover:text-secondary transition-colors duration-300 cursor-pointer py-3">Bosh
+          sahifa</a> </li>
+      <li> <a href="#about"
+          class="block text-neutral-foreground hover:text-secondary transition-colors duration-300 cursor-pointer py-3">Biz
+          haqimizda</a> </li>
+      <li> <a href="#services"
+          class="block text-neutral-foreground hover:text-secondary transition-colors duration-300 cursor-pointer py-3">Servislar</a>
+      </li>
+      <li> <a href="#pricing"
+          class="block text-neutral-foreground hover:text-secondary transition-colors duration-300 cursor-pointer py-3">Narxlar</a>
+      </li>
+      <li> <a href="#contact"
+          class="block text-neutral-foreground hover:text-secondary transition-colors duration-300 cursor-pointer py-3">Aloqa</a>
+      </li> <!-- 🔥 LOGIN BUTTON (mobile) -->
+      <li> <a href="login.html"
+          class=" login-btn block text-neutral-foreground border border-neutral-foreground rounded px-4 py-3 text-center hover:bg-neutral-foreground hover:text-primary transition">
+          Login </a> </li>
+    </ul>
+  </div>
+</header>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="relative min-h-screen flex items-center justify-center bg-primary text-primary-foreground pt-16"
+      >
+        <div class="absolute inset-0 overflow-hidden">
+          <img
+            src="https://static.tildacdn.com/tild6232-6432-4539-a635-303734326630/DSC03954.JPG"
+            alt="fitness hero workout"
+            class="w-full h-full object-cover opacity-40"
+            loading="eager"
+          />
+        </div>
+        <div
+          class="relative z-10 container mx-auto px-8 py-32 text-center fade-in-up"
+        >
+          <h1
+            class="text-5xl md:text-6xl font-display font-bold mb-6 text-primary-foreground"
+          >
+            O'zingizni bugundan yuksaltiring
+          </h1>
+          <p
+            class="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-primary-foreground"
+          >
+            Maqsadlaringizga moslashtirilgan trening,yo‘l-yo‘rig‘lar va
+qo‘llab-quvvatlovchi jamoa
+          </p>
+          <a
+            href="#contact"
+            class="inline-block bg-secondary text-secondary-foreground px-8 py-4 rounded font-normal text-base hover:bg-secondary-hover transition-colors duration-300 cursor-pointer"
+            >Jamoaga qo'shilish</a
+          >
+        </div>
+      </section>
+
+
+      <section
+        id="about"
+        class="py-32 px-8 bg-neutral text-neutral-foreground reveal"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2
+                class="text-4xl md:text-5xl font-display font-bold mb-6 text-neutral-foreground"
+              >
+                Biz haqimizda
+              </h2>
+              <p class="text-lg mb-6 text-neutral-foreground leading-relaxed">
+                17fitclub missiya bilan tashkil etilgan: oz tajribasi
+orqali shaxslarga o‘z salohiyatini to‘liq ro‘yobga chiqarish imkonini berish
+shaxsga yo‘naltirilgan fitnes mashg‘ulotlari va yaxlit sog‘lomlashtirish yordami.
+              </p>
+              <p class="text-lg mb-8 text-neutral-foreground leading-relaxed">
+               Sertifikatlangan murabbiylar jamoamiz ko‘p yillik tajriba va
+kutib olishda barqaror natijalarga erishishingizga yordam berish ishtiyoqi,
+motivatsiyalovchi muhit
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-secondary rounded flex items-center justify-center mr-4"
+                  >
+                    <svg
+                      class="w-6 h-6 text-secondary-foreground"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3
+                      class="text-xl font-semibold mb-2 text-neutral-foreground"
+                    >
+                      Mashxur Trenerlar
+                    </h3>
+                    <p class="text-neutral-foreground">
+                     Sertifikatlangan fitnes bo‘yicha professionallar.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-secondary rounded flex items-center justify-center mr-4"
+                  >
+                    <svg
+                      class="w-6 h-6 text-secondary-foreground"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3
+                      class="text-xl font-semibold mb-2 text-neutral-foreground"
+                    >
+                     Moslashtirilgan tariflar
+                    </h3>
+                    <p class="text-neutral-foreground">
+                     Unikalingizga moslashtirilgan maxsus mashq va parhez rejalari
+maqsadlar.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-secondary rounded flex items-center justify-center mr-4"
+                  >
+                    <svg
+                      class="w-6 h-6 text-secondary-foreground"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3
+                      class="text-xl font-semibold mb-2 text-neutral-foreground"
+                    >
+                    Hamjamiyat diqqati
+                    </h3>
+                    <p class="text-neutral-foreground">
+                     Hammasini nishonlaydigan hamjamiyatga qo‘shiling
+marra.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <img
+                src="https://ermfinancialservices.ie/wp-content/uploads/2023/03/Our-Helpful-Guide-To-Getting-Insurance-For-Gyms-ERM-Financial-Services-1.jpg"
+                alt="trainer team portrait"
+                class="w-full h-auto rounded shadow-none"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section
+        id="services"
+        class="py-32 px-8 bg-gradient-1 text-primary-foreground reveal"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-display font-bold mb-6 text-primary-foreground"
+            >
+             Bizning Servislar
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto text-primary-foreground">
+             Siz bilan qayerda bo‘lsangiz ham uchrashishga mo‘ljallangan keng qamrovli fitnes yechimlari
+va seni istagan joyingga olib boradi.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105 cursor-pointer"
+              role="button"
+              tabindex="0"
+              aria-label="Learn more about Personal Training"
+            >
+              <div
+                class="w-16 h-16 bg-secondary rounded flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-secondary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+               Shaxsiy tayyorgarlik
+              </h3>
+              <p class="text-neutral-foreground leading-relaxed">
+               Sertifikatlangan murabbiylar bilan birga-bir mashg‘ulotlar
+fitnes darajangiz, maqsadlaringiz va asosida moslangan mashq rejalari
+afzalliklar.
+              </p>
+            </div>
+
+
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105 cursor-pointer"
+              role="button"
+              tabindex="0"
+              aria-label="Learn more about Group Classes"
+            >
+              <div
+                class="w-16 h-16 bg-secondary rounded flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-secondary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+                Guruxli Mashqlar
+              </h3>
+              <p class="text-neutral-foreground leading-relaxed">
+              Yuqori energiyali guruh mashqlari, jumladan, HIIT, yoga, spin va
+kuch tayyorgarligi. Fitnesga erishib, hamjamiyat yarating
+maqsadlar.
+              </p>
+            </div>
+
+
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105 cursor-pointer"
+              role="button"
+              tabindex="0"
+              aria-label="Learn more about Nutrition Coaching"
+            >
+              <div
+                class="w-16 h-16 bg-secondary rounded flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-8 h-8 text-secondary-foreground"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+               Ovqatlanish bo‘yicha maslaxatlar
+              </h3>
+              <p class="text-neutral-foreground leading-relaxed">
+               Qo‘shimcha uchun shaxsiylashtirilgan ovqatlanishni rejalashtirish va ovqatlanish bo‘yicha ko‘rsatmalar
+va optimal natijalarga erishishingizga yordam beradi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section
+        id="testimonials"
+        class="py-32 px-8 bg-neutral text-neutral-foreground reveal"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-display font-bold mb-6 text-neutral-foreground"
+            >
+             Mijozlarimizning fikrlari
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto text-neutral-foreground">
+             Biz bilan birga o‘z hayotlarini o‘zgartirgan haqiqiy odamlarning haqiqiy hikoyalari.
+            </p>
+          </div>
+
+          <div class="relative overflow-hidden">
+            <div
+              id="testimonial-track"
+              class="flex transition-transform duration-500 ease-in-out"
+            >
+              <!-- Testimonial 1 -->
+              <div class="flex-shrink-0 w-full px-4">
+                <div
+                  class="bg-primary-foreground rounded p-8 max-w-3xl mx-auto"
+                >
+                  <div class="flex items-center mb-6">
+                    <img
+                      src="https://c.animaapp.com/mi8plo4jIDyWxF/img/ai_3.png"
+                      alt="fitness training session"
+                      class="w-16 h-16 rounded-full object-cover mr-4"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h4 class="text-xl font-semibold text-neutral-foreground">
+                       Ilxomov Hasan
+                      </h4>
+                      <p class="text-gray-600">2022 dan beri mijoz</p>
+                    </div>
+                  </div>
+                  <p
+                    class="text-lg text-neutral-foreground leading-relaxed italic"
+                  >
+                  17fitclub hayotimni o‘zgartirdi. Murabbiylar:
+nihoyatda qo‘llab-quvvatlovchi va bilimdon. Men 30 ni yo‘qotdim
+funt va shuncha ishonchga ega bo‘ldi. Men buni qila olmasdim
+bu ajoyib hamjamiyatsiz.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div class="flex-shrink-0 w-full px-4">
+                <div
+                  class="bg-primary-foreground rounded p-8 max-w-3xl mx-auto"
+                >
+                  <div class="flex items-center mb-6">
+                    <img
+                      src="https://c.animaapp.com/mi8plo4jIDyWxF/img/ai_4.png"
+                      alt="fitness community group"
+                      class="w-16 h-16 rounded-full object-cover mr-4"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h4 class="text-xl font-semibold text-neutral-foreground">
+                        Qobilov Bexruz
+                      </h4>
+                      <p class="text-gray-600">2021dan beri mijoz</p>
+                    </div>
+                  </div>
+                  <p
+                    class="text-lg text-neutral-foreground leading-relaxed italic"
+                  >
+                   Shaxsiylashtirilgan o‘qitish yondashuvi haqiqatan ham ishlaydi. Murabbiyim
+maqsadlarimni tushundi va bandligimga mos keladigan reja tuzdi.
+jadval. Men hech qachon o‘zimni kuchliroq va g‘ayratliroq his qilmaganman.
+Tavsiya etiladi!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div class="flex-shrink-0 w-full px-4">
+                <div
+                  class="bg-primary-foreground rounded p-8 max-w-3xl mx-auto"
+                >
+                  <div class="flex items-center mb-6">
+                    <img
+                      src="https://c.animaapp.com/mi8plo4jIDyWxF/img/ai_2.png"
+                      alt="trainer team portrait"
+                      class="w-16 h-16 rounded-full object-cover mr-4"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h4 class="text-xl font-semibold text-neutral-foreground">
+                        Nuriddinov Kamron
+                      </h4>
+                      <p class="text-gray-600">2023dan beri mijoz</p>
+                    </div>
+                  </div>
+                  <p
+                    class="text-lg text-neutral-foreground leading-relaxed italic"
+                  >
+                   Guruh mashg‘ulotlari juda qiziqarli va hamjamiyat
+nihoyatda samimiy. Har bir mashg‘ulotni intizorlik bilan kutaman.
+Transform Fitness mening ikkinchi uyim va sevimli mashg‘ulotimga aylandi
+kunning bir qismi.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="prev-testimonial"
+              class="absolute left-0 top-1/2 -translate-y-1/2 bg-secondary text-secondary-foreground p-3 rounded-full hover:bg-secondary-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-secondary ml-2"
+              aria-label="Previous testimonial"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 19l-7-7 7-7"
+                ></path>
+              </svg>
+            </button>
+            <button
+              id="next-testimonial"
+              class="absolute right-0 top-1/2 -translate-y-1/2 bg-secondary text-secondary-foreground p-3 rounded-full hover:bg-secondary-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-secondary mr-2"
+              aria-label="Next testimonial"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dots Indicator -->
+          <div class="flex justify-center mt-8 space-x-3">
+            <button
+              class="testimonial-dot w-3 h-3 rounded-full bg-secondary transition-colors duration-300"
+              data-index="0"
+              aria-label="Go to testimonial 1"
+            ></button>
+            <button
+              class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition-colors duration-300"
+              data-index="1"
+              aria-label="Go to testimonial 2"
+            ></button>
+            <button
+              class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition-colors duration-300"
+              data-index="2"
+              aria-label="Go to testimonial 3"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section
+        id="pricing"
+        class="py-32 px-8 bg-gradient-2 text-primary-foreground reveal"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-display font-bold mb-6 text-primary-foreground"
+            >
+              Obuna tariflari
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto text-primary-foreground">
+              Hayot tarzingiz va maqsadlaringizga mos keladigan rejani tanlang. Barcha rejalar
+qo‘llab-quvvatlovchi hamjamiyatimizga kirishni o‘z ichiga oladi.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Basic Plan -->
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105"
+            >
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+                Oddiy
+              </h3>
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-neutral-foreground"
+                  >490.000 so'm</span
+                >
+                <span class="text-gray-600">/oy</span>
+              </div>
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Barcha guruhlarga kirish</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Sportzal jihozlariga ruxsat</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Kiyinish xonasi jihozlari</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Jamoatchilik yordami</span>
+                </li>
+              </ul>
+              <a
+                href="#contact"
+                class="block w-full text-center bg-primary text-primary-foreground px-6 py-3 rounded font-normal text-base hover:bg-gray-900 transition-colors duration-300 cursor-pointer"
+                >Hoziroq qo‘shiling!</a
+              >
+            </div>
+
+            <!-- Pro Plan (Highlighted) -->
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105 md:scale-105 border-2 border-secondary"
+            >
+              <div
+                class="inline-block bg-secondary text-secondary-foreground px-4 py-1 rounded-full text-sm font-semibold mb-4"
+              >
+                Xitdagi ta'rif
+              </div>
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+                Pro
+              </h3>
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-neutral-foreground"
+                  >1.299.000 so'm</span
+                >
+                <span class="text-gray-600">/month</span>
+              </div>
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Oddiy ta'rifdagi hamma qulayliklar</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>2 ta shaxsiy mashg‘ulot/oy</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Ovqatlanish bo‘yicha maslahat</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Maxsus mashq rejasi</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Ustuvor sinfni bandlash</span>
+                </li>
+              </ul>
+              <a
+                href="#contact"
+                class="block w-full text-center bg-secondary text-secondary-foreground px-6 py-3 rounded font-normal text-base hover:bg-secondary-hover transition-colors duration-300 cursor-pointer"
+                >Hoziroq qo‘shiling!</a
+              >
+            </div>
+
+            <!-- Premium Plan -->
+            <div
+              class="bg-primary-foreground rounded p-8 transition-transform duration-300 hover:scale-105"
+            >
+              <h3
+                class="text-2xl font-display font-bold mb-4 text-neutral-foreground"
+              >
+                Premium
+              </h3>
+              <div class="mb-6">
+                <span class="text-5xl font-bold text-neutral-foreground"
+                  >1.799.000 so'm</span
+                >
+                <span class="text-gray-600">/month</span>
+              </div>
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Pro ta'rifdagi hamma qulayliklar</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Cheklanmagan shaxsiy tayyorgarlik</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Haftalik ovqatlanish bo‘yicha maslaxatlar</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Tana tuzilishini tahlil qilish</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>24/7 trener yordami</span>
+                </li>
+                <li class="flex items-start text-neutral-foreground">
+                  <svg
+                    class="w-6 h-6 text-success mr-3 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                  <span>Mehmon talonlari (2/oy)</span>
+                </li>
+              </ul>
+              <a
+                href="#contact"
+                class="block w-full text-center bg-primary text-primary-foreground px-6 py-3 rounded font-normal text-base hover:bg-gray-900 transition-colors duration-300 cursor-pointer"
+                >Hoziroq qo‘shiling!</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section
+        id="contact"
+        class="py-32 px-8 bg-neutral text-neutral-foreground reveal"
+      >
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-display font-bold mb-6 text-neutral-foreground"
+            >Bugundan boshlang!
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto text-neutral-foreground">
+             Fitnes sayohatingizni o‘zgartirishga tayyormisiz? Rejalashtirish uchun bizga murojaat qiling
+sizning bepul konsultatsiyangiz.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div>
+              <form id="contact-form" class="space-y-6">
+                <div>
+                  <label
+                    for="name"
+                    class="block text-sm font-semibold mb-2 text-neutral-foreground"
+                    >Ism</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required=""
+                    class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary text-neutral-foreground bg-primary-foreground"
+                    aria-required="true"
+                  />
+                  <span
+                    class="error-message text-warning text-sm hidden"
+                    id="name-error"
+                    >Ismingizni kiriting</span
+                  >
+                </div>
+
+                <div>
+                  <label
+                    for="email"
+                    class="block text-sm font-semibold mb-2 text-neutral-foreground"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required=""
+                    class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary text-neutral-foreground bg-primary-foreground"
+                    aria-required="true"
+                  />
+                  <span
+                    class="error-message text-warning text-sm hidden"
+                    id="email-error"
+                    >Iltimos to'g'ri pochta manzilini kiriting</span
+                  >
+                </div>
+
+                <div>
+                  <label
+                    for="message"
+                    class="block text-sm font-semibold mb-2 text-neutral-foreground"
+                    >Xabar</label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required=""
+                    class="w-full px-4 py-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary text-neutral-foreground bg-primary-foreground"
+                    aria-required="true"
+                  ></textarea>
+                  <span
+                    class="error-message text-warning text-sm hidden"
+                    id="message-error"
+                    >Iltimos xabaringizni kiriting</span
+                  >
+                </div>
+
+                <div class="flex items-start">
+                  <input
+                    type="checkbox"
+                    id="subscribe"
+                    name="subscribe"
+                    class="mt-1 mr-3 w-4 h-4 text-secondary focus:ring-2 focus:ring-secondary"
+                  />
+                  <label for="subscribe" class="text-sm text-neutral-foreground"
+                    >Fitnes va maxsus maslahatlar uchun tarqatma xabarlarimizga obuna bo‘ling
+takliflar</label
+                  >
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-secondary text-secondary-foreground px-6 py-4 rounded font-normal text-base hover:bg-secondary-hover transition-colors duration-300 cursor-pointer"
+                >
+                  Yuborish!
+                </button>
+
+                <div
+                  id="form-success"
+                  class="hidden bg-success text-primary-foreground p-4 rounded text-center"
+                >
+                  Raxmat! Siz bilan bog'lanamiz.
+                </div>
+              </form>
+            </div>
+
+            
+            <div>
+              <div class="bg-gray-200 rounded overflow-hidden h-full min-h-96">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3051.801287235755!2d65.373074976548!3d40.10214317472532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f51c6cc3c5d5577%3A0xaaab75e1fe28ff48!2sSENSORIKA!5e0!3m2!1sru!2s!4v1763722364247!5m2!1sru!2s"
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-primary-foreground py-16 px-8">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <h3
+              class="text-2xl font-display font-bold mb-4 text-primary-foreground"
+            >
+              17fitclub
+            </h3>
+            <p class="text-primary-foreground">
+           Moslashtirilgan yordamida fitnes maqsadlaringizga erishish imkonini beradi
+o‘qitish va jamoatchilik tomonidan qo‘llab-quvvatlash.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary-foreground">
+              Tezkor linklar
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#home"
+                  class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                  >Bosh Sahifa</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                  >Biz Haqimizda</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                  >Servislar</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#pricing"
+                  class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                  >Narxlar</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                  >Aloqa</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary-foreground">
+              Ish vaqtlari
+            </h4>
+            <ul class="space-y-2 text-primary-foreground">
+              <li>Dushanba - Juma: 5:00 - 22:00</li>
+              <li>Shanba: 7:00 - 20:00</li>
+              <li>Yakshanba: 8:00 - 18:00</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary-foreground">
+              Bizga obuna boling
+            </h4>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                aria-label="Facebook"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                aria-label="Instagram"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="text-primary-foreground hover:text-secondary transition-colors duration-300 cursor-pointer"
+                aria-label="Twitter"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-700 pt-8 text-center text-primary-foreground"
+        >
+          <p>© 2025 17fitclub. Barcha huquqlar himoyalangan</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+ 
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const isExpanded =
+          mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+      });
+
+
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Active Navigation Link
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function setActiveLink() {
+        let current = '';
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (window.scrollY >= sectionTop - 100) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActiveLink);
+
+      // Scroll Reveal Animation
+      const revealElements = document.querySelectorAll('.reveal');
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+        },
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+
+      // Testimonial Carousel
+      const testimonialTrack = document.getElementById('testimonial-track');
+      const prevBtn = document.getElementById('prev-testimonial');
+      const nextBtn = document.getElementById('next-testimonial');
+      const dots = document.querySelectorAll('.testimonial-dot');
+      let currentIndex = 0;
+      const totalTestimonials = 3;
+      let autoplayInterval;
+
+      function updateCarousel() {
+        const offset = -currentIndex * 100;
+        testimonialTrack.style.transform = `translateX(${offset}%)`;
+
+        dots.forEach((dot, index) => {
+          if (index === currentIndex) {
+            dot.classList.remove('bg-gray-300');
+            dot.classList.add('bg-secondary');
+          } else {
+            dot.classList.remove('bg-secondary');
+            dot.classList.add('bg-gray-300');
+          }
+        });
+      }
+
+      function nextTestimonial() {
+        currentIndex = (currentIndex + 1) % totalTestimonials;
+        updateCarousel();
+      }
+
+      function prevTestimonial() {
+        currentIndex =
+          (currentIndex - 1 + totalTestimonials) % totalTestimonials;
+        updateCarousel();
+      }
+
+      function startAutoplay() {
+        autoplayInterval = setInterval(nextTestimonial, 5000);
+      }
+
+      function stopAutoplay() {
+        clearInterval(autoplayInterval);
+      }
+
+      nextBtn.addEventListener('click', () => {
+        nextTestimonial();
+        stopAutoplay();
+        startAutoplay();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        prevTestimonial();
+        stopAutoplay();
+        startAutoplay();
+      });
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          currentIndex = index;
+          updateCarousel();
+          stopAutoplay();
+          startAutoplay();
+        });
+      });
+
+      startAutoplay();
+
+      // Contact Form Validation
+      const contactForm = document.getElementById('contact-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const formSuccess = document.getElementById('form-success');
+
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function showError(input, errorId, message) {
+        const errorElement = document.getElementById(errorId);
+        errorElement.textContent = message;
+        errorElement.classList.remove('hidden');
+        input.classList.add('border-warning');
+      }
+
+      function hideError(input, errorId) {
+        const errorElement = document.getElementById(errorId);
+        errorElement.classList.add('hidden');
+        input.classList.remove('border-warning');
+      }
+
+      nameInput.addEventListener('blur', () => {
+        if (nameInput.value.trim() === '') {
+          showError(nameInput, 'name-error', 'Iltimos, ismingizni kiriting');
+        } else {
+          hideError(nameInput, 'name-error');
+        }
+      });
+
+      emailInput.addEventListener('blur', () => {
+        if (!validateEmail(emailInput.value)) {
+          showError(emailInput, 'email-error', 'Iltimos, togri pochta manzilini kiriting');
+        } else {
+          hideError(emailInput, 'email-error');
+        }
+      });
+
+      messageInput.addEventListener('blur', () => {
+        if (messageInput.value.trim() === '') {
+          showError(messageInput, 'message-error', 'Fikringizni yozing');
+        } else {
+          hideError(messageInput, 'message-error');
+        }
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+
+        if (nameInput.value.trim() === '') {
+          showError(nameInput, 'name-error', 'Iltimos, ismingizni kiriting');
+          isValid = false;
+        }
+
+        if (!validateEmail(emailInput.value)) {
+          showError(emailInput, 'email-error', 'Iltimos, togri pochta manzilini kiriting');
+          isValid = false;
+        }
+
+        if (messageInput.value.trim() === '') {
+          showError(messageInput, 'message-error', 'Fikringizni yozing');
+          isValid = false;
+        }
+
+        if (isValid) {
+          formSuccess.classList.remove('hidden');
+          contactForm.reset();
+          setTimeout(() => {
+            formSuccess.classList.add('hidden');
+          }, 5000);
+        }
+      });
+    </script>
+  </body>
+</html>

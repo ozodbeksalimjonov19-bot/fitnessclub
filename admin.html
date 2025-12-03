@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - 17fit club</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a202c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #2d3748;
+      border-right: 1px solid #4a5568;
+      padding: 20px 0;
+    }
+
+    .logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid #4a5568;
+      margin-bottom: 20px;
+    }
+
+    .logo h1 {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .logo p {
+      color: #a0aec0;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 0 15px;
+    }
+
+    .nav-links li {
+      margin-bottom: 5px;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: #e2e8f0;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: #4a5568;
+      color: #fff;
+    }
+
+    .nav-links svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .header {
+      background: #2d3748;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #4a5568;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h2 {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logout-btn {
+      background: #e53e3e;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #c53030;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: #2d3748;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #4a5568;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      color: #a0aec0;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stat-number {
+      color: #fff;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-change {
+      color: #48bb78;
+      font-size: 14px;
+    }
+
+    /* Content Sections */
+    .content-section {
+      background: #2d3748;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #4a5568;
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h3 {
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .btn {
+      background: #4a5568;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #5a6578;
+    }
+
+    .btn-primary {
+      background: #667eea;
+    }
+
+    .btn-primary:hover {
+      background: #5a6fd8;
+    }
+
+    /* Tables */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #4a5568;
+    }
+
+    .table th {
+      color: #a0aec0;
+      font-weight: 600;
+      background: #2d3748;
+    }
+
+    .table td {
+      color: #e2e8f0;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-edit {
+      background: #ed8936;
+    }
+
+    .btn-edit:hover {
+      background: #dd7724;
+    }
+
+    .btn-delete {
+      background: #e53e3e;
+    }
+
+    .btn-delete:hover {
+      background: #c53030;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      background: #1a202c;
+      border: 1px solid #4a5568;
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: #2d3748;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #4a5568;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #a0aec0;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    /* Success/Error Messages */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .alert-success {
+      background: #48bb78;
+      color: white;
+    }
+
+    .alert-error {
+      background: #e53e3e;
+      color: white;
+    }
+    .back-btn {
+  background: #4a5568;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s ease;
+  margin-right: 10px;
+}
+
+.back-btn:hover {
+  background: #5a6578;
+}
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>17fit club</h1>
+        <p>Admin Panel</p>
+      </div>
+      
+      <ul class="nav-links">
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#">Foydalanuvchilar</a></li>
+        <li><a href="#">Buyurtmalar</a></li>
+        <li><a href="#">Xizmatlar</a></li>
+      </ul>
+    </aside>
+
+
+    <main class="main-content">
+
+    <div class="header">
+        <h2>Dashboard</h2>
+        <div class="user-info">
+            <span>Admin: Salimjonov Ozodbek</span>
+            <button class="back-btn" onclick="window.location.href='index.html'">Bosh Sahifa</button>
+            <a href="login.html" class="logout-btn">Chiqish</a>
+        </div>
+    </div>
+
+   
+      <div id="successMessage" class="alert alert-success"></div>
+      <div id="errorMessage" class="alert alert-error"></div>
+
+     
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Jami Foydalanuvchilar</h3>
+          <div class="stat-number" id="totalUsers">0</div>
+          <div class="stat-change">+0% o'tgan oydan</div>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Faol Obunalar</h3>
+          <div class="stat-number" id="activeSubscriptions">0</div>
+          <div class="stat-change">+0% o'tgan oydan</div>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Oylik Daromad</h3>
+          <div class="stat-number" id="monthlyIncome">0 so'm</div>
+          <div class="stat-change">+0% o'tgan oydan</div>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Yangi A'zolar</h3>
+          <div class="stat-number" id="newMembers">0</div>
+          <div class="stat-change">+0% o'tgan oydan</div>
+        </div>
+      </div>
+
+      <!-- Recent Members -->
+      <div class="content-section">
+        <div class="section-header">
+          <h3>Yangi Ro'yxatdan O'tganlar</h3>
+          <button class="btn btn-primary" onclick="showAllMembers()">Barchasini Ko'rish</button>
+        </div>
+        
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ism</th>
+              <th>Telefon</th>
+              <th>Obuna Turi</th>
+              <th>Sana</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="membersTable">
+            <!-- JavaScript tomonidan to'ldiriladi -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add New Member -->
+      <div class="content-section">
+        <div class="section-header">
+          <h3>Yangi A'zo Qo'shish</h3>
+        </div>
+        
+        <form id="addMemberForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ism</label>
+              <input type="text" class="form-control" id="firstName" placeholder="Ism kiriting" required>
+            </div>
+            <div class="form-group">
+              <label>Familiya</label>
+              <input type="text" class="form-control" id="lastName" placeholder="Familiya kiriting" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Telefon</label>
+              <input type="tel" class="form-control" id="phone" placeholder="+998901234567" required>
+            </div>
+            <div class="form-group">
+              <label>Obuna Turi</label>
+              <select class="form-control" id="subscriptionType" required>
+                <option value="">Tanlang</option>
+                <option value="Oddiy">Oddiy</option>
+                <option value="Pro">Pro</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">A'zoni Qo'shish</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Member Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>A'zoni Tahrirlash</h3>
+        <button class="close-btn" onclick="closeEditModal()">&times;</button>
+      </div>
+      <form id="editMemberForm">
+        <input type="hidden" id="editMemberId">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ism</label>
+            <input type="text" class="form-control" id="editFirstName" required>
+          </div>
+          <div class="form-group">
+            <label>Familiya</label>
+            <input type="text" class="form-control" id="editLastName" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" class="form-control" id="editPhone" required>
+          </div>
+          <div class="form-group">
+            <label>Obuna Turi</label>
+            <select class="form-control" id="editSubscriptionType" required>
+              <option value="Oddiy">Oddiy</option>
+              <option value="Pro">Pro</option>
+              <option value="Premium">Premium</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn" onclick="closeEditModal()">Bekor Qilish</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>A'zoni O'chirish</h3>
+        <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <p>Haqiqatan ham bu a'zoni o'chirmoqchimisiz?</p>
+      <div class="modal-buttons">
+        <button type="button" class="btn" onclick="closeDeleteModal()">Bekor Qilish</button>
+        <button type="button" class="btn btn-delete" onclick="confirmDelete()">O'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ma'lumotlarni saqlash
+    let members = JSON.parse(localStorage.getItem('members')) || [
+      { id: 1, firstName: 'Ali', lastName: 'Valiyev', phone: '+998901234567', subscriptionType: 'Premium', joinDate: '2024-12-20' },
+      { id: 2, firstName: 'Sevara', lastName: 'Xolmirzayeva', phone: '+998901234568', subscriptionType: 'Pro', joinDate: '2024-12-19' },
+      { id: 3, firstName: 'Javohir', lastName: 'Rasulov', phone: '+998901234569', subscriptionType: 'Oddiy', joinDate: '2024-12-18' }
+    ];
+
+    let currentEditId = null;
+    let currentDeleteId = null;
+
+    // Sahifa yuklanganda
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Sahifa yuklandi'); // Debug uchun
+      updateMembersTable();
+      updateStats();
+      
+      // Form submit event listener
+      document.getElementById('addMemberForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewMember();
+      });
+      
+      document.getElementById('editMemberForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveEditedMember();
+      });
+    });
+
+    // A'zolar jadvalini yangilash
+    function updateMembersTable() {
+      const tableBody = document.getElementById('membersTable');
+      tableBody.innerHTML = '';
+
+      if (members.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Hech qanday a\'zo topilmadi</td></tr>';
+        return;
+      }
+
+      members.forEach(member => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${member.id}</td>
+          <td>${member.firstName} ${member.lastName}</td>
+          <td>${member.phone}</td>
+          <td>${member.subscriptionType}</td>
+          <td>${member.joinDate}</td>
+          <td class="action-btns">
+            <button class="btn btn-sm btn-edit" onclick="editMember(${member.id})">Tahrirlash</button>
+            <button class="btn btn-sm btn-delete" onclick="deleteMember(${member.id})">O'chirish</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Statistikani yangilash
+    function updateStats() {
+      document.getElementById('totalUsers').textContent = members.length;
+      document.getElementById('activeSubscriptions').textContent = members.length;
+      document.getElementById('newMembers').textContent = members.filter(m => m.joinDate === getTodayDate()).length;
+      document.getElementById('monthlyIncome').textContent = calculateMonthlyIncome() + ' so\'m';
+    }
+
+    function getTodayDate() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function calculateMonthlyIncome() {
+      const prices = { 'Oddiy': 490000, 'Pro': 1299000, 'Premium': 1799000 };
+      return members.reduce((total, member) => total + (prices[member.subscriptionType] || 0), 0);
+    }
+
+    // Yangi a'zo qo'shish
+    function addNewMember() {
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const phone = document.getElementById('phone').value;
+      const subscriptionType = document.getElementById('subscriptionType').value;
+
+      // Validatsiya
+      if (!firstName || !lastName || !phone || !subscriptionType) {
+        showError('Iltimos, barcha maydonlarni to\'ldiring!');
+        return;
+      }
+
+      const newMember = {
+        id: members.length > 0 ? Math.max(...members.map(m => m.id)) + 1 : 1,
+        firstName,
+        lastName,
+        phone,
+        subscriptionType,
+        joinDate: getTodayDate()
+      };
+
+      members.push(newMember);
+      localStorage.setItem('members', JSON.stringify(members));
+      
+      updateMembersTable();
+      updateStats();
+      showSuccess('Yangi a\'zo muvaffaqiyatli qo\'shildi!');
+      
+      // Formani tozalash
+      document.getElementById('addMemberForm').reset();
+    }
+
+    // A'zoni tahrirlash
+    function editMember(id) {
+      const member = members.find(m => m.id === id);
+      if (member) {
+        currentEditId = id;
+        document.getElementById('editMemberId').value = member.id;
+        document.getElementById('editFirstName').value = member.firstName;
+        document.getElementById('editLastName').value = member.lastName;
+        document.getElementById('editPhone').value = member.phone;
+        document.getElementById('editSubscriptionType').value = member.subscriptionType;
+        
+        document.getElementById('editModal').style.display = 'flex';
+      }
+    }
+
+    // Tahrirlangan a'zoni saqlash
+    function saveEditedMember() {
+      const memberIndex = members.findIndex(m => m.id === currentEditId);
+      if (memberIndex !== -1) {
+        members[memberIndex] = {
+          ...members[memberIndex],
+          firstName: document.getElementById('editFirstName').value,
+          lastName: document.getElementById('editLastName').value,
+          phone: document.getElementById('editPhone').value,
+          subscriptionType: document.getElementById('editSubscriptionType').value
+        };
+        
+        localStorage.setItem('members', JSON.stringify(members));
+        updateMembersTable();
+        updateStats();
+        closeEditModal();
+        showSuccess('A\'zo ma\'lumotlari muvaffaqiyatli yangilandi!');
+      }
+    }
+
+    // A'zoni o'chirish
+    function deleteMember(id) {
+      currentDeleteId = id;
+      document.getElementById('deleteModal').style.display = 'flex';
+    }
+
+    // O'chirishni tasdiqlash
+    function confirmDelete() {
+      members = members.filter(m => m.id !== currentDeleteId);
+      localStorage.setItem('members', JSON.stringify(members));
+      updateMembersTable();
+      updateStats();
+      closeDeleteModal();
+      showSuccess('A\'zo muvaffaqiyatli o\'chirildi!');
+    }
+
+    // Modalni yopish funksiyalari
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+      currentEditId = null;
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').style.display = 'none';
+      currentDeleteId = null;
+    }
+
+    // Xabarlarni ko'rsatish
+    function showSuccess(message) {
+      const successDiv = document.getElementById('successMessage');
+      successDiv.textContent = message;
+      successDiv.style.display = 'block';
+      successDiv.className = 'alert alert-success';
+      
+      setTimeout(() => {
+        successDiv.style.display = 'none';
+      }, 3000);
+    }
+
+    function showError(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+      errorDiv.className = 'alert alert-error';
+      
+      setTimeout(() => {
+        errorDiv.style.display = 'none';
+      }, 3000);
+    }
+
+    // Barcha a'zolarni ko'rsatish
+    function showAllMembers() {
+      alert(`Jami ${members.length} ta a'zo mavjud:\n\n` + 
+            members.map(m => `${m.firstName} ${m.lastName} - ${m.subscriptionType}`).join('\n'));
+    }
+
+    // Modalni tashqariga bosganda yopish
+    window.onclick = function(event) {
+      const editModal = document.getElementById('editModal');
+      const deleteModal = document.getElementById('deleteModal');
+      
+      if (event.target === editModal) {
+        closeEditModal();
+      }
+      if (event.target === deleteModal) {
+        closeDeleteModal();
+      }
+    }
+  </script>
+</body>
+</html>
